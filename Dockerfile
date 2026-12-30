@@ -27,4 +27,4 @@ VOLUME /data
 USER 10001:10001
 # First-login web panel: listens on all addresses inside the container; see docker-compose.yml for outside.
 EXPOSE 8080
-CMD ["python", "-m", "uroboros", "--host", "0.0.0.0"]
+CMD ["python", "-m", "uroboros", "--extensions", "compatibility"]

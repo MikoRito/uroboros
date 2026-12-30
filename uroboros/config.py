@@ -44,8 +44,11 @@ class Config:
 def get_data_dir() -> Path:
     path = Path(os.environ.get("UROBOROS_DATA") or Path.cwd() / "data").resolve()
     path.mkdir(mode=0o700, parents=True, exist_ok=True)
-   if os.name == "posix":
-    path.chmod(0o700)
+    if os.name == "posix":
+        # Здесь лежит сессия: доступ к ней = доступ к аккаунту.
+        path.chmod(0o700)
+    return path
+
 
 def _valid(api_id: str | None, api_hash: str | None) -> bool:
     return bool(

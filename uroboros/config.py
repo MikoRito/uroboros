@@ -45,9 +45,10 @@ def get_data_dir() -> Path:
     path = Path(os.environ.get("UROBOROS_DATA") or Path.cwd() / "data").resolve()
     path.mkdir(mode=0o700, parents=True, exist_ok=True)
     if os.name == "posix":
-        # Здесь лежит сессия: доступ к ней = доступ к аккаунту.
+    try:
         path.chmod(0o700)
-    return path
+    except PermissionError:
+        pass
 
 
 def _valid(api_id: str | None, api_hash: str | None) -> bool:
